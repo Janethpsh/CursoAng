@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from './components/shared/navbar/navbar.component';
+import { AppFooter } from './shared/components/app-footer/app-footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent],
+  standalone: true,
+  imports: [RouterOutlet, AppFooter],
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('bases');
-}
+export class AppComponent {}

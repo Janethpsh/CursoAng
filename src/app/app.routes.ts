@@ -1,31 +1,29 @@
 import { Routes } from '@angular/router';
-import { CounterPageComponent } from './pages/counter/counter-page.component';
-import { HeroPageComponent } from './pages/hero/hero-page.component';
-import { DragonballPageComponent } from './pages/dragonball/dragonball-page';
-import { DragonballSuperPageComponent } from './pages/dragonball-super/dragonball-super-page';
+import { HomePageComponent } from './shared/pages/home-page/home-page';
+import { CountryLayoutComponent } from './country/layouts/CountryLayout/CountryLayout';
+import { ByCapitalPageComponent } from './country/pages/by-capital-page/by-capital-page';
+
 
 export const routes: Routes = [
   {
-    path:'',
-    component: CounterPageComponent,
+    path: '',
+    component: HomePageComponent,
+    pathMatch: 'full'
   },
-  {
-    path: 'hero',
-    component: HeroPageComponent,
-  },
-  {
-    path: 'dragonball',
-    component: DragonballPageComponent,
-  },
-  {
 
-    path: 'dragonball-super',
-    component: DragonballSuperPageComponent,
+  {
+    path: '',
+    component: CountryLayoutComponent,
+    children: [
+      {
+        path: 'by-capital',
+        component: ByCapitalPageComponent,
+      },
+    ]
   },
+
   {
     path: '**',
     redirectTo: '',
-  }
+  },
 ];
-
-
