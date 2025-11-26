@@ -1,0 +1,18 @@
+@if (errorMessage()) {
+  <div class="alert alert-error text-center mt-10 mx-5">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span>{{ errorMessage() }}</span>
+    <a routerLink="/countries" class="btn btn-sm btn-outline ml-2">Regresar</a>
+  </div>
+}
+
+@if (isLoading()) {
+  <div class="flex justify-center items-center mt-20 gap-3">
+    <span class="loading loading-spinner loading-lg text-pink-600"></span>
+    <h2 class="text-2xl text-gray-500">Cargando información...</h2>
+  </div>
+}
+
+@if (country()) {
+  <country-information-page [country]="country()!" />
+}

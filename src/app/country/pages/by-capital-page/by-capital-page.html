@@ -1,1 +1,43 @@
-<p>by-capital-page works!</p>
+<country-search-input
+    placeholder="Buscar por capital"
+    (value)="onSearch($event)"
+/>
+
+<hr class="my-2">
+
+@if ( isLoading() ){
+  <small>Cargando...</small>
+}
+
+@if ( isError() ){
+  <h3>{{ isError() }}</h3>
+}
+
+@if(!isLoading() && !isError() && countries().length === 0 && query() !== ''){
+  <div class="p-6 text-center">
+    <div class="mx-auto w-16 h-16 flex items-center justify-center bg-gray-100 rounded-full mb-4" aria-hidden="true">
+      <!-- 'dysiu' style icon: magnifier with cross -->
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z" stroke="#374151" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M21 21l-4.35-4.35" stroke="#374151" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7 7l10 10" stroke="#ef4444" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <p class="text-lg font-semibold">No se encontró el país</p>
+    <p class="text-sm text-gray-500 mt-1">Intenta con otro nombre o regresa al listado.</p>
+
+    <div class="mt-3">
+      <a href="#" (click)="goBack(); $event.preventDefault()" class="text-blue-600 underline font-semibold">Regresar</a>
+    </div>
+  </div>
+}
+
+@if(!( !isLoading() && !isError() && countries().length === 0 && query() !== '')){
+  <country-list
+    [countries]="countries()"
+    [isLoading]="isLoading()"
+    [errorMessage]="isError() ?? undefined"
+    [isEmpty]="countries().length === 0"
+  />
+}

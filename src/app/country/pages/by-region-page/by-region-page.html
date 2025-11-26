@@ -1,0 +1,49 @@
+<section class="mt-4">
+  <h3 class="text-gray-600 text-2xl font-bold mb-4">Selecciona una región</h3>
+
+  <div class="flex flex-wrap gap-4 justify-start">
+
+    @for (region of regions; track $index) {
+      <button
+        class="btn btn-lg rounded-full px-8 text-xl border transition-all duration-300 shadow-sm hover:scale-105"
+
+        [class.bg-pink-600]="selectedRegion() === region"
+        [class.text-white]="selectedRegion() === region"
+        [class.border-pink-600]="selectedRegion() === region"
+
+        [class.bg-white]="selectedRegion() !== region"
+        [class.text-pink-600]="selectedRegion() !== region"
+        [class.border-pink-300]="selectedRegion() !== region"
+        [class.hover:bg-pink-50]="selectedRegion() !== region"
+        [class.hover:border-pink-600]="selectedRegion() !== region"
+
+        (click)="searchByRegion(region)">
+
+        {{ region }}
+      </button>
+    }
+
+  </div>
+</section>
+
+<hr class="my-6 border-gray-200">
+
+@if (isLoading()) {
+  <div class="alert alert-info bg-pink-100 text-pink-800 border-pink-200">
+    <i class="bi bi-hourglass-split"></i>
+    <span>Cargando países de {{ selectedRegion() }}...</span>
+  </div>
+}
+
+@if (isError()) {
+  <div class="alert alert-error">
+    {{ isError() }}
+  </div>
+}
+
+<country-list
+  [countries]="countries()"
+  [isLoading]="isLoading()"
+  [errorMessage]="isError() ?? undefined"
+  [isEmpty]="countries().length === 0"
+/>

@@ -1,0 +1,19 @@
+<section class="flex flex-row flex-wrap gap-3 mt-4 items-center">
+
+  <input
+    type="text"
+    class="input input-lg input-bordered border-pink-300 focus:border-pink-600 focus:outline-none rounded-full flex-grow sm:flex-grow-0 sm:w-96 text-xl text-gray-700 placeholder-gray-400 shadow-sm"
+    [placeholder]="placeholder()"
+    autofocus
+    #txtSearch
+    (keyup.enter)="value.emit( txtSearch.value )"
+  />
+
+  <button
+    class="btn btn-lg bg-pink-600 hover:bg-pink-700 text-white rounded-full px-8 text-xl border-none shadow-md transition-all duration-300 hover:scale-105 flex items-center gap-2"
+    (click)="value.emit(txtSearch.value)">
+    <i class="bi bi-search text-lg"></i>
+    Buscar
+  </button>
+
+</section>

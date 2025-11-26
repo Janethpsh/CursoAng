@@ -1,0 +1,60 @@
+<section class="mt-5">
+  <table class="table table-md mt-2 w-full">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Icono</th>
+        <th>Bandera</th>
+        <th>Nombre</th>
+        <th>Capital</th>
+        <th>Población</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (country of countries(); track country.cca2; let index = $index) {
+        <tr>
+          <td>{{ index + 1 }}</td>
+          <td>{{ country.flag  }}</td>
+          <td>
+            <img [src]="country.flagSvg" [alt]="country.name" class="w-10">
+          </td>
+          <td>{{ country.name }}</td>
+          <td>{{ country.capital }}</td>
+          <td>
+            <span class="badge bg-pink-500 text-white border-pink-500">
+              {{ country.population | number}}
+            </span>
+          </td>
+          <td>
+            <a
+  [routerLink]="['/countries/by', country.cca2]"
+  class="font-bold text-pink-600 hover:text-pink-800 hover:underline decoration-2 underline-offset-4 cursor-pointer transition-all flex items-center gap-1">
+  Más Información <i class="bi bi-arrow-right"></i>
+</a>
+          </td>
+        </tr>
+      }
+
+      @if (errorMessage()){
+          <tr>
+            <td colspan="8" class="text-center">
+              {{ errorMessage() }}
+            </td>
+          </tr>
+      }
+
+      @if (countries().length == 0 && !isLoading()){
+        <tr>
+          <td colspan="8" class="text-center">No se encontraron resultados</td>
+        </tr>
+      }
+
+      @if (isLoading()){
+        <tr>
+          <td colspan="8" class="text-center">Buscando Países</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

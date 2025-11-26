@@ -1,21 +1,35 @@
 import { Routes } from '@angular/router';
-import { HomePageComponent } from '../shared/pages/home-page/home-page';
+import { CountryLayoutComponent } from './layouts/CountryLayout/CountryLayout';
 import { ByCapitalPageComponent } from './pages/by-capital-page/by-capital-page';
+import { ByCountryPageComponent } from './pages/by-country-page/by-country-page';
+import { ByRegionPageComponent } from './pages/by-region-page/by-region-page';
+import { CountryPageComponent } from './pages/country-page/country-page';
 
 export const routes: Routes = [
-  // Ruta principal (Home)
   {
     path: '',
-    component: HomePageComponent,
-  },
-  // Ruta del país (By Capital)
-  {
-    path: 'by-capital',
-    component: ByCapitalPageComponent,
-  },
-  // Comodín (si ponen cualquier otra cosa, van al Home)
-  {
-    path: '**',
-    redirectTo: '',
+    component: CountryLayoutComponent,
+    children: [
+      {
+        path: 'by-capital',
+        component: ByCapitalPageComponent
+      },
+      {
+        path: 'by-country',
+        component: ByCountryPageComponent
+      },
+      {
+        path: 'by-region',
+        component: ByRegionPageComponent
+      },
+      {
+        path: 'by/:id',
+        component: CountryPageComponent,
+      },
+      {
+        path: '**',
+        redirectTo: 'by-capital'
+      },
+    ],
   },
 ];

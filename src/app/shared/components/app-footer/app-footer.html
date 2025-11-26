@@ -1,38 +1,38 @@
 <footer class="footer bg-neutral text-neutral-content p-10">
 
   <aside>
-    <svg width="50" height="50" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill-rule="evenodd" clip-rule="evenodd" class="fill-current">
-      <path d="M22.672 15.226l-2.432.811.841 2.515c.33 1.019-.209 2.127-1.23 2.456-1.15.325-2.148-.321-2.463-1.226l-.84-2.518-5.013 1.677.84 2.517c.391 1.203-.434 2.542-1.831 2.965-1.402.418-2.587-.228-2.996-1.186l-.84-2.515-5.013 1.677.84 2.516c.291 1.171-.468 2.686-1.961 3.093-1.638.435-2.933-.601-3.16-1.316l-.84-2.517-2.432.811c-1.37.456-2.577-.771-2.431-2.186l.84-2.515-2.432.811c-1.37.456-2.577-.771-2.431-2.186l.84-2.515c.33-1.019-.209-2.127-1.23-2.456-1.15-.325-2.148.321-2.463 1.226l-.84 2.518-5.013-1.677.84-2.517c.391-1.203-.434-2.542-1.831-2.965-1.402-.418-2.587.228-2.996 1.186l-.84 2.515-5.013-1.677.84-2.516c.291-1.171-.468-2.686-1.961-3.093-1.638-.435-2.933.601-3.16 1.316l-.84 2.517 2.432-.811c1.37-.456 2.577.771 2.431 2.186l-.84 2.515 2.432-.811c1.37-.456 2.577.771 2.431 2.186z"></path>
-    </svg>
-    <p>
-      ACME Industries Ltd.
+    <i class="bi bi-globe-americas text-6xl text-pink-500 mb-2"></i>
+
+    <p class="text-lg font-bold">
+      CountryApp
       <br />
-      Providing reliable tech since 1992
+      <span class="text-sm font-normal text-gray-400">Información geográfica al alcance de tu mano.</span>
     </p>
-    <small class="text-primary">© 2025 CursoAng — Todos los derechos reservados</small>
+
+    <small class="text-pink-400 mt-2">© 2025 CursoAng — Todos los derechos reservados</small>
   </aside>
 
   <nav>
-    <h6 class="footer-title">Services</h6>
-    <a class="link link-hover">Branding</a>
-    <a class="link link-hover">Design</a>
-    <a class="link link-hover">Marketing</a>
-    <a class="link link-hover">Advertisement</a>
+    <h6 class="footer-title text-white opacity-100">Búsquedas</h6>
+    <a class="link link-hover" routerLink="/countries/by-capital">Por Capital</a>
+    <a class="link link-hover" routerLink="/countries/by-country">Por País</a>
+    <a class="link link-hover" routerLink="/countries/by-region">Por Región</a>
   </nav>
 
   <nav>
-    <h6 class="footer-title">Company</h6>
-    <a class="link link-hover">About us</a>
-    <a class="link link-hover">Contact</a>
-    <a class="link link-hover">Jobs</a>
-    <a class="link link-hover">Press kit</a>
+    <h6 class="footer-title text-white opacity-100">Tecnologías</h6>
+    <span class="flex gap-2 items-center"><i class="bi bi-lightning-fill text-yellow-400"></i> Angular 19</span>
+    <span class="flex gap-2 items-center"><i class="bi bi-wind text-blue-400"></i> Tailwind CSS</span>
+    <span class="flex gap-2 items-center"><i class="bi bi-flower1 text-pink-400"></i> DaisyUI</span>
   </nav>
 
   <nav>
-    <h6 class="footer-title">Legal</h6>
-    <a class="link link-hover">Terms of use</a>
-    <a class="link link-hover">Privacy policy</a>
-    <a class="link link-hover">Cookie policy</a>
+    <h6 class="footer-title text-white opacity-100">Social</h6>
+    <div class="grid grid-flow-col gap-4 text-2xl">
+      <a class="link link-hover hover:text-pink-500 cursor-pointer"><i class="bi bi-twitter-x"></i></a>
+      <a class="link link-hover hover:text-pink-500 cursor-pointer"><i class="bi bi-github"></i></a>
+      <a class="link link-hover hover:text-pink-500 cursor-pointer"><i class="bi bi-linkedin"></i></a>
+    </div>
   </nav>
 
 </footer>

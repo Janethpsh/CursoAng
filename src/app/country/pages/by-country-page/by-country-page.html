@@ -1,0 +1,21 @@
+<country-search-input
+    placeholder="Buscar por país"
+    (value)="onSearch($event)"
+/>
+
+<hr class="my-2">
+
+@if ( isLoading() ){
+  <small>Cargando...</small>
+}
+
+@if ( isError() ){
+  <h3>{{ isError() }}</h3>
+}
+
+<country-list
+  [countries]="countries()"
+  [isLoading]="isLoading()"
+  [errorMessage]="isError() ?? undefined"
+  [isEmpty]="countries().length === 0"
+/>

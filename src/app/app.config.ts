@@ -1,19 +1,12 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
-
+// app.config.ts
+import { provideRouter, withComponentInputBinding } from '@angular/router'; // <--- Importar esto
 import { routes } from './app.routes';
-import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-
-
-    // HashStrategy
-    {
-      provide: LocationStrategy,
-      useClass: HashLocationStrategy,
-    },
-  ],
+    provideRouter(routes, withComponentInputBinding()), // <--- Agregar esta función aquí
+    provideHttpClient()
+  ]
 };
